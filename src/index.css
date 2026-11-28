@@ -1,0 +1,67 @@
+@tailwind base;@tailwind components;@tailwind utilities;html,body,#root{height:100%;margin:0}
+
+/* <select>: WebKitGTK малює системний світлий фон, тому задаємо темну тему явно */
+select, select option, select optgroup {
+  background-color: #1e293b !important; /* перебиває утиліти Tailwind (bg-slate-700) */
+  color: #f8fafc !important;
+  border: 1px solid #475569;
+  color-scheme: dark;
+}
+select:focus { outline: 1px solid #38bdf8; }
+select:disabled { opacity: .5; }
+select option:checked, select option:hover { background-color: #0369a1 !important; }
+
+/* 3D-сцена: контейнер і canvas на 100% висоти центральної колонки */
+.sim-host { flex: 1; height: 100%; min-height: 0; }
+.sim-host canvas { display: block; width: 100%; height: 100%; }
+
+/* ---- Редактор коду: підсвітка під прозорим textarea ---- */
+.code-font, .code-font pre, .code-font textarea, .code-gutter-in {
+  font-family: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+  font-size: 14px; line-height: 20px; letter-spacing: 0; font-weight: 400; font-style: normal;
+  font-kerning: none; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
+  tab-size: 4; -moz-tab-size: 4; text-transform: none; text-rendering: optimizeSpeed;
+}
+.code-gutter { overflow: hidden; background: #020617; color: #64748b; text-align: right; flex: none; }
+.code-gutter-in { padding: 8px 8px 8px 8px; will-change: transform; }
+.code-gutter-in > div { height: 20px; }
+.code-wrap { position: relative; flex: 1; min-width: 0; min-height: 0; background: #020617; }
+.code-layer { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.code-hl-clip { overflow: hidden; pointer-events: none; }
+.code-hl { margin: 0; padding: 8px; border: 0; white-space: pre; word-wrap: normal; overflow-wrap: normal; color: #e2e8f0; background: transparent; will-change: transform; display: block; width: max-content; min-width: 100%; box-sizing: border-box; }
+.code-ta { padding: 8px; border: 0; outline: none; resize: none; white-space: pre; word-wrap: normal; overflow-wrap: normal; overflow: auto;
+  background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: #f8fafc; box-sizing: border-box; }
+.code-ta::selection { background: rgba(56, 189, 248, .35); -webkit-text-fill-color: transparent; }
+.t-g { color: #7dd3fc; } .t-m { color: #f0abfc; } .t-ax { color: #86efac; } .t-par { color: #fcd34d; }
+.t-fst { color: #fb923c; } .t-n { color: #64748b; } .t-lbl { color: #fda4af; } .t-var { color: #c4b5fd; } .t-c { color: #64748b; }
+
+/* ---- Розкладка: розділювачі панелей, бічні кнопки згортання, вкладки мобільного режиму ---- */
+.resizer { flex: none; width: 8px; margin: 0 -3px; position: relative; z-index: 5; cursor: col-resize; touch-action: none; background: transparent; outline: none; }
+.resizer::before { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: #334155; transition: background .12s, width .12s, left .12s; }
+.resizer:hover::before, .resizer:focus-visible::before, .resizer:active::before { background: #38bdf8; width: 4px; left: 2px; }
+.edge-tab { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; padding: 10px 4px; font-size: 12px; line-height: 1.1; color: #cbd5e1;
+  background: rgba(30, 41, 59, .85); border: 1px solid #475569; backdrop-filter: blur(2px); white-space: nowrap; writing-mode: vertical-rl; cursor: pointer; }
+.edge-tab:hover { background: #0369a1; color: #fff; }
+.edge-left { left: 0; border-left: 0; border-radius: 0 8px 8px 0; }
+.edge-right { right: 0; border-right: 0; border-radius: 8px 0 0 8px; }
+.tab-btn { min-height: 56px; padding: 6px 2px; gap: 2px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* ---- Панель огляду 3D (режими заготовки + ракурси камери): компактні кнопки, не перекривають сцену ---- */
+.view-tools .vt-btn { min-height: 28px; line-height: 1.1; touch-action: manipulation; }
+.view-tools input[type="range"] { min-height: 24px; }
+
+/* ---- Вузький екран (< 768px): кнопки й поля під палець (≥ 44 px), без горизонтального скролу ---- */
+@media (max-width: 767px) {
+  html, body { overflow: hidden; overscroll-behavior: none; }
+  button, select, input[type="number"], input[type="text"], input:not([type]) { min-height: 44px; }
+  select, input[type="number"], input[type="text"], input:not([type]) { font-size: 16px; }                        /* 16px — iOS не масштабує сторінку при фокусі */
+  .tab-btn { font-size: 11px; line-height: 1.15; min-width: 0; padding-left: 0; padding-right: 0; }
+  .tab-btn > span:last-child, .tab-btn { overflow: hidden; text-overflow: ellipsis; }
+  input[type="checkbox"] { width: 22px; height: 22px; }
+  input[type="range"] { min-height: 32px; }
+  header select { width: 100%; }
+  .sim-host canvas { touch-action: none; }
+  .view-tools .vt-btn { min-height: 36px; }                 /* перебиває загальні 44 px: панель лишається компактною (36 px — прийнятна ціль для пальця) */
+  .view-tools input[type="range"] { min-height: 32px; }
+}
+@media (pointer: coarse) { .resizer { width: 16px; margin: 0 -7px; } .resizer::before { left: 7px; } }
